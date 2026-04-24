@@ -1,0 +1,8 @@
+[2026-04-24T06:54:45.916Z] [INFO] [SyntaxCheck] Config loaded {"target":"http://localhost:3000","model":"claude-sonnet-4-20250514"}
+[2026-04-24T06:54:45.919Z] [INFO] [SyntaxCheck] Validator OK {"result":true}
+[2026-04-24T06:54:45.919Z] [INFO] [SyntaxCheck] Tool whitelist {"playwright":true,"axios":true}
+[2026-04-24T06:54:51.105Z] [INFO] [RAG] Ingesting 2 spec files {"specDir":"./specs"}
+[2026-04-24T06:54:51.196Z] [INFO] [RAG] RAG store ready: 38 chunks total
+[2026-04-24T06:55:53.202Z] [INFO] [Reporter] Test cases saved {"json":"/home/claude/ai-test-agent/reports/test-cases-test-preview-001.json","md":"/home/claude/ai-test-agent/reports/test-cases-test-preview-001.md","count":25}
+[2026-04-24T06:55:53.227Z] [INFO] [Reporter] HTML report generated {"path":"/home/claude/ai-test-agent/reports/report-test-preview-001.html"}
+[2026-04-24T06:55:53.228Z] [INFO] [Reporter] Markdown report generated {"path":"/home/claude/ai-test-agent/reports/report-test-preview-001.md"}

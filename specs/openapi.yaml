@@ -1,0 +1,252 @@
+openapi: 3.0.3
+info:
+  title: SaaS Admin Portal API
+  version: 1.0.0
+  description: RESTful API for the admin portal
+
+servers:
+  - url: http://localhost:3000/api
+    description: Local development
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    User:
+      type: object
+      required: [name, email, role]
+      properties:
+        id:         { type: integer }
+        name:       { type: string, minLength: 2, maxLength: 100 }
+        email:      { type: string, format: email }
+        role:       { type: string, enum: [admin, editor, viewer] }
+        active:     { type: boolean }
+        createdAt:  { type: string, format: date-time }
+    LoginRequest:
+      type: object
+      required: [username, password]
+      properties:
+        username: { type: string, minLength: 3 }
+        password: { type: string, minLength: 8 }
+    LoginResponse:
+      type: object
+      properties:
+        token:  { type: string }
+        user:   { $ref: '#/components/schemas/User' }
+        expiresAt: { type: string, format: date-time }
+    Error:
+      type: object
+      properties:
+        code:    { type: string }
+        message: { type: string }
+        details: { type: object }
+    PaginatedUsers:
+      type: object
+      properties:
+        data:  { type: array, items: { $ref: '#/components/schemas/User' } }
+        total: { type: integer }
+        page:  { type: integer }
+        limit: { type: integer }
+
+security:
+  - BearerAuth: []
+
+paths:
+  /auth/login:
+    post:
+      tags: [Authentication]
+      summary: Login with credentials
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/LoginRequest' }
+      responses:
+        '200':
+          description: Successful login
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LoginResponse' }
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '401':
+          description: Invalid credentials
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '429':
+          description: Too many failed attempts
+
+  /auth/logout:
+    post:
+      tags: [Authentication]
+      summary: Logout current user
+      responses:
+        '200': { description: Logged out successfully }
+        '401': { description: Not authenticated }
+
+  /auth/me:
+    get:
+      tags: [Authentication]
+      summary: Get current user info
+      responses:
+        '200':
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/User' }
+        '401': { description: Not authenticated }
+
+  /users:
+    get:
+      tags: [Users]
+      summary: List users with pagination and filtering
+      parameters:
+        - name: page
+          in: query
+          schema: { type: integer, minimum: 1, default: 1 }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+        - name: search
+          in: query
+          schema: { type: string, maxLength: 100 }
+        - name: role
+          in: query
+          schema: { type: string, enum: [admin, editor, viewer] }
+        - name: active
+          in: query
+          schema: { type: boolean }
+      responses:
+        '200':
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PaginatedUsers' }
+        '401': { description: Unauthorized }
+        '403': { description: Forbidden }
+
+    post:
+      tags: [Users]
+      summary: Create a new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, email, role, password]
+              properties:
+                name:     { type: string, minLength: 2, maxLength: 100 }
+                email:    { type: string, format: email }
+                role:     { type: string, enum: [admin, editor, viewer] }
+                password: { type: string, minLength: 8, maxLength: 128 }
+                phone:    { type: string, pattern: '^\+[1-9]\d{1,14}$' }
+      responses:
+        '201':
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/User' }
+        '400': { description: Validation error }
+        '409': { description: Email already exists }
+        '422': { description: Unprocessable entity }
+
+  /users/{id}:
+    get:
+      tags: [Users]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/User' }
+        '404': { description: User not found }
+
+    put:
+      tags: [Users]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer, minimum: 1 }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:  { type: string, minLength: 2, maxLength: 100 }
+                email: { type: string, format: email }
+                role:  { type: string, enum: [admin, editor, viewer] }
+                phone: { type: string }
+      responses:
+        '200': { description: Updated user }
+        '400': { description: Validation error }
+        '404': { description: Not found }
+
+    delete:
+      tags: [Users]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer, minimum: 1 }
+      responses:
+        '204': { description: Deleted }
+        '404': { description: Not found }
+
+  /users/{id}/activate:
+    put:
+      tags: [Users]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200': { description: User activated }
+        '404': { description: Not found }
+
+  /users/{id}/deactivate:
+    put:
+      tags: [Users]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200': { description: User deactivated }
+        '404': { description: Not found }
+
+  /dashboard/stats:
+    get:
+      tags: [Dashboard]
+      parameters:
+        - name: from
+          in: query
+          schema: { type: string, format: date }
+        - name: to
+          in: query
+          schema: { type: string, format: date }
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  totalUsers:   { type: integer }
+                  activeUsers:  { type: integer }
+                  totalRevenue: { type: number }
+                  totalOrders:  { type: integer }
+                  growth:       { type: number, description: "% vs previous period" }

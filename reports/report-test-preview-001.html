@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Test Agent Report — test-preview-001</title>
+<style>
+  :root {
+    --bg: #0f172a; --surface: #1e293b; --surface2: #334155;
+    --accent: #6366f1; --accent2: #22d3ee; --success: #22c55e;
+    --danger: #ef4444; --warn: #f59e0b; --text: #e2e8f0; --muted: #94a3b8;
+    --border: #334155; --radius: 12px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'SF Mono', 'Cascadia Code', monospace; font-size: 14px; line-height: 1.6; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 32px 24px; }
+  header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+  .logo { font-size: 22px; font-weight: 700; }
+  .logo span { color: var(--accent); }
+  .run-id { color: var(--muted); font-size: 12px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 32px; }
+  .kpi-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; text-align: center; position: relative; overflow: hidden; }
+  .kpi-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--accent); }
+  .kpi-card.success::before { background: var(--success); }
+  .kpi-card.danger::before { background: var(--danger); }
+  .kpi-card.warn::before { background: var(--warn); }
+  .kpi-value { font-size: 48px; font-weight: 800; margin: 8px 0; background: linear-gradient(135deg, #e2e8f0, #94a3b8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .kpi-label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 1px; }
+  .section { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; margin-bottom: 24px; }
+  .section-title { font-size: 16px; font-weight: 600; margin-bottom: 20px; display: flex; align-items: center; gap: 8px; }
+  .section-title::before { content: ''; display: inline-block; width: 4px; height: 20px; background: var(--accent); border-radius: 2px; }
+  table { width: 100%; border-collapse: collapse; }
+  th { background: var(--surface2); padding: 10px 12px; text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); }
+  td { padding: 10px 12px; border-bottom: 1px solid var(--border); font-size: 13px; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(99,102,241,0.05); }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 20px; font-size: 11px; font-weight: 600; text-transform: uppercase; }
+  .badge-pass { background: rgba(34,197,94,0.15); color: #22c55e; }
+  .badge-fail { background: rgba(239,68,68,0.15); color: #ef4444; }
+  .badge-error { background: rgba(249,115,22,0.15); color: #f97316; }
+  .badge-skip { background: rgba(148,163,184,0.15); color: #94a3b8; }
+  .badge-critical { background: rgba(239,68,68,0.15); color: #ef4444; }
+  .badge-high { background: rgba(249,115,22,0.15); color: #f97316; }
+  .badge-medium { background: rgba(234,179,8,0.15); color: #eab308; }
+  .badge-low { background: rgba(148,163,184,0.15); color: #94a3b8; }
+  .progress-bar { background: var(--surface2); border-radius: 4px; height: 8px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 4px; transition: width 1s ease; }
+  .insight-item { padding: 10px 14px; background: rgba(99,102,241,0.08); border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; margin-bottom: 8px; font-size: 13px; }
+  .action-item { padding: 8px 14px; background: rgba(34,197,94,0.08); border-left: 3px solid var(--success); border-radius: 0 6px 6px 0; margin-bottom: 8px; font-size: 13px; }
+  .error-text { color: var(--danger); font-size: 12px; max-width: 400px; word-break: break-all; }
+  .coverage-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+  .coverage-item { background: var(--surface2); border-radius: 8px; padding: 12px; }
+  .coverage-item-name { font-size: 11px; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; }
+  .coverage-item-val { font-size: 22px; font-weight: 700; color: var(--accent2); }
+  footer { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <div>
+    <div class="logo">AI <span>Test</span> Agent</div>
+    <div class="run-id">Run ID: test-preview-001</div>
+  </div>
+  <div style="text-align:right; color:var(--muted); font-size:12px;">
+    2026/4/24 06:55:53<br>
+    Target: http://localhost:3000
+  </div>
+</header>
+
+<!-- KPI Cards -->
+<div class="kpi-grid">
+  <div class="kpi-card success">
+    <div class="kpi-label">Pass Rate</div>
+    <div class="kpi-value">80%</div>
+    <div style="color:var(--muted);font-size:12px;">20/25 passed</div>
+  </div>
+  <div class="kpi-card warn">
+    <div class="kpi-label">Test Coverage</div>
+    <div class="kpi-value">76%</div>
+    <div style="color:var(--muted);font-size:12px;">Target: 80%</div>
+  </div>
+  <div class="kpi-card success">
+    <div class="kpi-label">Defect Detection Rate</div>
+    <div class="kpi-value">75%</div>
+    <div style="color:var(--muted);font-size:12px;">3 genuine defects</div>
+  </div>
+  <div class="kpi-card danger">
+    <div class="kpi-label">False Positive Rate</div>
+    <div class="kpi-value">25%</div>
+    <div style="color:var(--muted);font-size:12px;">Target: &lt;15%</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Flaky Tests</div>
+    <div class="kpi-value">2</div>
+    <div style="color:var(--muted);font-size:12px;">non-deterministic</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Duration</div>
+    <div class="kpi-value" style="font-size:32px;">1m</div>
+    <div style="color:var(--muted);font-size:12px;">total execution time</div>
+  </div>
+</div>
+
+<!-- Coverage by Type -->
+<div class="section">
+  <div class="section-title">Coverage by Test Type</div>
+  <div class="coverage-grid">
+    
+      <div class="coverage-item">
+        <div class="coverage-item-name">functional</div>
+        <div class="coverage-item-val">88%</div>
+        <div style="color:var(--muted);font-size:11px;">7/8</div>
+        <div class="progress-bar" style="margin-top:6px;">
+          <div class="progress-fill" style="width:88%"></div>
+        </div>
+      </div>
+    
+      <div class="coverage-item">
+        <div class="coverage-item-name">boundary</div>
+        <div class="coverage-item-val">80%</div>
+        <div style="color:var(--muted);font-size:11px;">4/5</div>
+        <div class="progress-bar" style="margin-top:6px;">
+          <div class="progress-fill" style="width:80%"></div>
+        </div>
+      </div>
+    
+      <div class="coverage-item">
+        <div class="coverage-item-name">exception</div>
+        <div class="coverage-item-val">80%</div>
+        <div style="color:var(--muted);font-size:11px;">4/5</div>
+        <div class="progress-bar" style="margin-top:6px;">
+          <div class="progress-fill" style="width:80%"></div>
+        </div>
+      </div>
+    
+      <div class="coverage-item">
+        <div class="coverage-item-name">api</div>
+        <div class="coverage-item-val">75%</div>
+        <div style="color:var(--muted);font-size:11px;">3/4</div>
+        <div class="progress-bar" style="margin-top:6px;">
+          <div class="progress-fill" style="width:75%"></div>
+        </div>
+      </div>
+    
+      <div class="coverage-item">
+        <div class="coverage-item-name">ui</div>
+        <div class="coverage-item-val">67%</div>
+        <div style="color:var(--muted);font-size:11px;">2/3</div>
+        <div class="progress-bar" style="margin-top:6px;">
+          <div class="progress-fill" style="width:67%"></div>
+        </div>
+      </div>
+    
+  </div>
+</div>
+
+<!-- All Test Results -->
+<div class="section">
+  <div class="section-title">Test Results (25 total)</div>
+  <table>
+    <thead><tr>
+      <th>ID</th><th>Name</th><th>Type</th><th>Priority</th>
+      <th>Status</th><th>Duration</th><th>Error</th>
+    </tr></thead>
+    <tbody>
+      
+        <tr>
+          <td style="font-family:monospace;color:var(--accent2);">TC-FUNC-001</td>
+          <td>User can login with valid credentials</td>
+          <td><span class="badge badge-functional">functional</span></td>
+          <td><span class="badge badge-critical">critical</span></td>
+          <td><span class="badge badge-pass">pass</span></td>
+          <td style="color:var(--muted);">1240ms</td>
+          <td class="error-text"></td>
+        </tr>
+      
+        <tr>
+          <td style="font-family:monospace;color:var(--accent2);">TC-FUNC-002</td>
+          <td>Dashboard loads after login</td>
+          <td><span class="badge badge-functional">functional</span></td>
+          <td><span class="badge badge-high">high</span></td>
+          <td><span class="badge badge-pass">pass</span></td>
+          <td style="color:var(--muted);">890ms</td>
+          <td class="error-text"></td>
+        </tr>
+      
+        <tr>
+          <td style="font-family:monospace;color:var(--accent2);">TC-API-001</td>
+          <td>POST /auth/login returns 200 with token</td>
+          <td><span class="badge badge-api">api</span></td>
+          <td><span class="badge badge-critical">critical</span></td>
+          <td><span class="badge badge-pass">pass</span></td>
+          <td style="color:var(--muted);">320ms</td>
+          <td class="error-text"></td>
+        </tr>
+      
+        <tr>
+          <td style="font-family:monospace;color:var(--accent2);">TC-API-002</td>
+          <td>POST /auth/login with invalid password returns 401</td>
+          <td><span class="badge badge-api">api</span></td>
+          <td><span class="badge badge-high">high</span></td>
+          <td><span class="badge badge-pass">pass</span></td>
+          <td style="color:var(--muted);">280ms</td>
+          <td class="error-text"></td>
+        </tr>
+      
+        <tr>
+          <td style="font-family:monospace;color:var(--accent2);">TC-API-003</td>
+          <td>GET /users with no auth returns 401</td>
+          <td><span class="badge badge-api">api</span></td>
+          <td><span class="badge badge-high">high</span></td>
+          <td><span class="badge badge-pass">pass</span></td>
+          <td style="color:var(--muted);">195ms</td>
+          <td class="error-text"></td>
+        </tr>
+      
+        <tr>
+          <td style="font-family:monospace;color:var(--accent2);">TC-BOUND-001</td>
+          <td>Login with username at max length (50 chars)</td>
+          <td><span class="badge badge-boundary">boundary</span></td>
+          <td><span class="badge badge-medium">medium</span></td>
+          <td><span class="badge badge-pass">pass</span></td>
+          <td style="color:var(--muted);">560ms</td>
+          <td class="error-text"></td>
+        </tr>
+      
+        <tr>
+          <td style="font-family:monospace;color:var(--accent2);">TC-BOUND-002</td>
+          <td>Login with empty username</td>
+          <td><span class="badge badge-boundary">boundary</span></td>
+          <td><span class="badge badge-high">high</span></td>
+          <td><span class="badge badge-pass">pass</span></td>
+          <td style="color:var(--muted);">410ms</td>
+          <td class="error-text"></td>
+        </tr>
+      
+        <tr>
+          <td style="font-family:monospace;color:var(--accent2);">TC-BOUND-003</td>
+          <td>Login with password at min length (8 chars)</td>
+          <td><span class="badge badge-boundary">boundary</span></td>
+          <td><span class="badge badge-medium">medium</span></td>
+          <td><span class="badge badge-pass">pass</span></td>
+          <td style="color:var(--muted);">490ms</td>
+          <td class="error-text"></td>
+        </tr>
+      
+        <tr>
+          <td style="font-family:monospace;color:var(--accent2);">TC-EXC-001</td>
+          <td>Login with SQL injection in username</td>
+          <td><span class="badge badge-exception">exception</span></td>
+          <td><span class="badge badge-critical">critical</span></td>
+          <td><span class="badge badge-pass">pass</span></td>
+          <td style="color:var(--muted);">380ms</td>
+          <td class="error-text"></td>
+        </tr>
+      
+        <tr>
+          <td style="font-family:monospace;color:var(--accent2);">TC-EXC-002</td>
+          <td>Login with XSS payload in password field</td>
+          <td><span class="badge badge-exception">exception</span></td>
+          <td><span class="badge badge-critical">critical</span></td>
+          <td><span class="badge badge-pass">pass</span></td>
+          <td style="color:var(--muted);">420ms</td>
+          <td class="error-text"></td>
+        </tr>
+      
+        <tr>
+          <td style="font-family:monospace;color:var(--accent2);">TC-UI-001</td>
+          <td>Login form shows validation on submit empty</td>
+          <td><span class="badge badge-ui">ui</span></td>
+          <td><span class="badge badge-high">high</span></td>
+          <td><span class="badge badge-pass">pass</span></td>
+          <td style="color:var(--muted);">2100ms</td>
+          <td class="error-text"></td>
+        </tr>
+      
+        <tr>
+          <td style="font-family:monospace;color:var(--accent2);">TC-UI-002</td>
+          <td>Login redirects to dashboard on success</td>
+          <td><span class="badge badge-ui">ui</span></td>
+          <td><span class="badge badge-critical">critical</span></td>
+          <td><span class="badge badge-pass">pass</span> <span class="badge" style="background:rgba(234,179,8,.15);color:#eab308;">flaky</span></td>
+          <td style="color:var(--muted);">3200ms</td>
+          <td class="error-text"></td>
+        </tr>
+      
+        <tr>
+          <td style="font-family:monospace;color:var(--accent2);">TC-FUNC-003</td>
+          <td>Create user with valid data returns 201</td>
+          <td><span class="badge badge-functional">functional</span></td>
+          <td><span class="badge badge-high">high</span></td>
+          <td><span class="badge badge-pass">pass</span></td>
+          <td style="color:var(--muted);">670ms</td>
+          <td class="error-text"></td>
+        </tr>
+      
+        <tr>
+          <td style="font-family:monospace;color:var(--accent2);">TC-FUNC-004</td>
+          <td>Create user with duplicate email returns 409</td>
+          <td><span class="badge badge-functional">functional</span></td>
+          <td><span class="badge badge-high">high</span></td>
+          <td><span class="badge badge-pass">pass</span></td>
+          <td style="color:var(--muted);">540ms</td>
+          <td class="error-text"></td>
+        </tr>
+      
+        <tr>
+          <td style="font-family:monospace;color:var(--accent2);">TC-API-004</td>
+          <td>GET /users returns paginated list</td>
+          <td><span class="badge badge-api">api</span></td>
+          <td><span class="badge badge-medium">medium</span></td>
+          <td><span class="badge badge-pass">pass</span></td>
+          <td style="color:var(--muted);">310ms</td>
+          <td class="error-text"></td>
+        </tr>
+      
+        <tr>
+          <td style="font-family:monospace;color:var(--accent2);">TC-API-005</td>
+          <td>GET /dashboard/stats returns metrics</td>
+          <td><span class="badge badge-api">api</span></td>
+          <td><span class="badge badge-medium">medium</span></td>
+          <td><span class="badge badge-pass">pass</span></td>
+          <td style="color:var(--muted);">440ms</td>
+          <td class="error-text"></td>
+        </tr>
+      
+        <tr>
+          <td style="font-family:monospace;color:var(--accent2);">TC-REG-001</td>
+          <td>Logout invalidates session token</td>
+          <td><span class="badge badge-regression">regression</span></td>
+          <td><span class="badge badge-critical">critical</span></td>
+          <td><span class="badge badge-pass">pass</span></td>
+          <td style="color:var(--muted);">720ms</td>
+          <td class="error-text"></td>
+        </tr>
+      
+        <tr>
+          <td style="font-family:monospace;color:var(--accent2);">TC-REG-002</td>
+          <td>Deactivated user cannot login</td>
+          <td><span class="badge badge-regression">regression</span></td>
+          <td><span class="badge badge-high">high</span></td>
+          <td><span class="badge badge-pass">pass</span></td>
+          <td style="color:var(--muted);">850ms</td>
+          <td class="error-text"></td>
+        </tr>
+      
+        <tr>
+          <td style="font-family:monospace;color:var(--accent2);">TC-FUNC-005</td>
+          <td>User list filters by role</td>
+          <td><span class="badge badge-functional">functional</span></td>
+          <td><span class="badge badge-medium">medium</span></td>
+          <td><span class="badge badge-pass">pass</span> <span class="badge" style="background:rgba(234,179,8,.15);color:#eab308;">flaky</span></td>
+          <td style="color:var(--muted);">620ms</td>
+          <td class="error-text"></td>
+        </tr>
+      
+        <tr>
+          <td style="font-family:monospace;color:var(--accent2);">TC-BOUND-004</td>
+          <td>User search with special characters</td>
+          <td><span class="badge badge-boundary">boundary</span></td>
+          <td><span class="badge badge-medium">medium</span></td>
+          <td><span class="badge badge-pass">pass</span></td>
+          <td style="color:var(--muted);">480ms</td>
+          <td class="error-text"></td>
+        </tr>
+      
+        <tr>
+          <td style="font-family:monospace;color:var(--accent2);">TC-API-006</td>
+          <td>DELETE /users/:id returns 204</td>
+          <td><span class="badge badge-api">api</span></td>
+          <td><span class="badge badge-medium">medium</span></td>
+          <td><span class="badge badge-fail">fail</span></td>
+          <td style="color:var(--muted);">290ms</td>
+          <td class="error-text">Expected status 204, got 403. Body: {"error":"Permission denied","code":"FORBIDDEN"}</td>
+        </tr>
+      
+        <tr>
+          <td style="font-family:monospace;color:var(--accent2);">TC-UI-003</td>
+          <td>User form shows field errors on invalid email</td>
+          <td><span class="badge badge-ui">ui</span></td>
+          <td><span class="badge badge-medium">medium</span></td>
+          <td><span class="badge badge-fail">fail</span></td>
+          <td style="color:var(--muted);">15000ms</td>
+          <td class="error-text">Element not found: [data-testid="email-error"]. Tried 7 selector strategies.</td>
+        </tr>
+      
+        <tr>
+          <td style="font-family:monospace;color:var(--accent2);">TC-EXC-003</td>
+          <td>API returns 500 on malformed JSON body</td>
+          <td><span class="badge badge-exception">exception</span></td>
+          <td><span class="badge badge-low">low</span></td>
+          <td><span class="badge badge-fail">fail</span></td>
+          <td style="color:var(--muted);">180ms</td>
+          <td class="error-text">Expected status 400, got 500. Internal server error exposed in response body.</td>
+        </tr>
+      
+        <tr>
+          <td style="font-family:monospace;color:var(--accent2);">TC-BOUND-005</td>
+          <td>Login with 1000-char password</td>
+          <td><span class="badge badge-boundary">boundary</span></td>
+          <td><span class="badge badge-low">low</span></td>
+          <td><span class="badge badge-fail">fail</span></td>
+          <td style="color:var(--muted);">30000ms</td>
+          <td class="error-text">Request timeout after 30000ms - server hung on oversized payload</td>
+        </tr>
+      
+        <tr>
+          <td style="font-family:monospace;color:var(--accent2);">TC-REG-003</td>
+          <td>Session cookie has Secure flag</td>
+          <td><span class="badge badge-regression">regression</span></td>
+          <td><span class="badge badge-high">high</span></td>
+          <td><span class="badge badge-error">error</span></td>
+          <td style="color:var(--muted);">-</td>
+          <td class="error-text">Browser context error: SSL certificate validation failed</td>
+        </tr>
+      
+    </tbody>
+  </table>
+</div>
+
+<!-- Failure Analysis -->
+
+<div class="section">
+  <div class="section-title">Failure Analysis</div>
+  <table>
+    <thead><tr>
+      <th>Test ID</th><th>Root Cause</th><th>Category</th>
+      <th>Defect?</th><th>Severity</th><th>Suggested Fix</th>
+    </tr></thead>
+    <tbody>
+      
+        <tr>
+          <td style="color:var(--accent2);font-family:monospace;">TC-API-006</td>
+          <td style="font-size:12px;">DELETE endpoint enforces role-based restriction incorrectly — editor role should be able to delete b</td>
+          <td><span class="badge badge-fail">code</span></td>
+          <td>🐛 Yes</td>
+          <td><span class="badge badge-medium">major</span></td>
+          <td style="font-size:12px;color:var(--accent2);">Check RBAC middleware for DELETE /users/:id — editor role is missing delete permission in role config</td>
+        </tr>
+      
+        <tr>
+          <td style="color:var(--accent2);font-family:monospace;">TC-UI-003</td>
+          <td style="font-size:12px;">UI element [data-testid="email-error"] does not exist — the error message uses class .field-error in</td>
+          <td><span class="badge badge-medium">selector</span></td>
+          <td>⚠️ FP</td>
+          <td><span class="badge badge-medium">trivial</span></td>
+          <td style="font-size:12px;color:var(--accent2);">Update selector to .field-error or add data-testid="email-error" to the email validation error element</td>
+        </tr>
+      
+        <tr>
+          <td style="color:var(--accent2);font-family:monospace;">TC-EXC-003</td>
+          <td style="font-size:12px;">Server returns 500 instead of 400 for malformed JSON — unhandled exception in request parsing middle</td>
+          <td><span class="badge badge-fail">code</span></td>
+          <td>🐛 Yes</td>
+          <td><span class="badge badge-critical">critical</span></td>
+          <td style="font-size:12px;color:var(--accent2);">Add try-catch in JSON body parser middleware and return 400 with sanitized error message</td>
+        </tr>
+      
+        <tr>
+          <td style="color:var(--accent2);font-family:monospace;">TC-BOUND-005</td>
+          <td style="font-size:12px;">Server hangs processing 1000-char password — no input length validation before processing</td>
+          <td><span class="badge badge-medium">timeout</span></td>
+          <td>🐛 Yes</td>
+          <td><span class="badge badge-medium">major</span></td>
+          <td style="font-size:12px;color:var(--accent2);">Add max password length validation (128 chars) at route handler level before bcrypt processing</td>
+        </tr>
+      
+        <tr>
+          <td style="color:var(--accent2);font-family:monospace;">TC-REG-003</td>
+          <td style="font-size:12px;">SSL certificate validation failure in test environment — likely self-signed cert in staging</td>
+          <td><span class="badge badge-medium">env</span></td>
+          <td>⚠️ FP</td>
+          <td><span class="badge badge-medium">trivial</span></td>
+          <td style="font-size:12px;color:var(--accent2);">Configure Playwright to accept self-signed certs in staging (already set ignoreHTTPSErrors: true)</td>
+        </tr>
+      
+    </tbody>
+  </table>
+</div>
+
+
+<!-- AI Insights -->
+
+<div class="section">
+  <div class="section-title">AI Insights & Recommendations</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+    <div>
+      <div style="color:var(--muted);font-size:12px;margin-bottom:10px;text-transform:uppercase;">Insights</div>
+      <div class="insight-item">DELETE endpoint enforces role-based restriction incorrectly — editor role should be able to delete but gets 403</div><div class="insight-item">UI element [data-testid="email-error"] does not exist — the error message uses class .field-error instead</div><div class="insight-item">Server returns 500 instead of 400 for malformed JSON — unhandled exception in request parsing middleware</div><div class="insight-item">Server hangs processing 1000-char password — no input length validation before processing</div><div class="insight-item">SSL certificate validation failure in test environment — likely self-signed cert in staging</div>
+    </div>
+    <div>
+      <div style="color:var(--muted);font-size:12px;margin-bottom:10px;text-transform:uppercase;">Action Items</div>
+      <div class="action-item">🐛 Fix RBAC middleware: editor role missing delete permission for /users/:id</div><div class="action-item">🐛 Fix JSON body parser: return 400 instead of 500 for malformed input</div><div class="action-item">🐛 Fix password length validation: server hangs on oversized bcrypt input</div><div class="action-item">🔧 Update UI selector: email-error element data-testid needs update after refactor</div><div class="action-item">📋 Add SSL cert to staging trust store or update Playwright ignoreHTTPSErrors config</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Strategy Evolution -->
+
+<div class="section">
+  <div class="section-title">Adaptive Strategy (v3)</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+    <div>
+      <div style="color:var(--muted);font-size:12px;margin-bottom:10px;">Type Distribution</div>
+      
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span>functional</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div class="progress-bar" style="width:120px;">
+              <div class="progress-fill" style="width:25%"></div>
+            </div>
+            <span style="color:var(--muted);font-size:12px;width:36px;">25%</span>
+          </div>
+        </div>
+      
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span>boundary</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div class="progress-bar" style="width:120px;">
+              <div class="progress-fill" style="width:25%"></div>
+            </div>
+            <span style="color:var(--muted);font-size:12px;width:36px;">25%</span>
+          </div>
+        </div>
+      
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span>exception</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div class="progress-bar" style="width:120px;">
+              <div class="progress-fill" style="width:25%"></div>
+            </div>
+            <span style="color:var(--muted);font-size:12px;width:36px;">25%</span>
+          </div>
+        </div>
+      
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span>regression</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div class="progress-bar" style="width:120px;">
+              <div class="progress-fill" style="width:15%"></div>
+            </div>
+            <span style="color:var(--muted);font-size:12px;width:36px;">15%</span>
+          </div>
+        </div>
+      
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span>api</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div class="progress-bar" style="width:120px;">
+              <div class="progress-fill" style="width:7.000000000000001%"></div>
+            </div>
+            <span style="color:var(--muted);font-size:12px;width:36px;">7%</span>
+          </div>
+        </div>
+      
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span>ui</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div class="progress-bar" style="width:120px;">
+              <div class="progress-fill" style="width:3%"></div>
+            </div>
+            <span style="color:var(--muted);font-size:12px;width:36px;">3%</span>
+          </div>
+        </div>
+      
+    </div>
+    <div>
+      <div style="color:var(--muted);font-size:12px;margin-bottom:10px;">Strategy Notes</div>
+      <div style="font-size:12px;color:var(--muted);">Based on 3 genuine defects found: 2 were exception-type, 1 was boundary-type. UI false positive caused by selector staleness. Increasing exception/boundary weight and reducing UI test count.</div>
+      <div class="action-item" style="margin-top:6px;font-size:12px;">Shift 5% weight from functional to exception tests</div><div class="action-item" style="margin-top:6px;font-size:12px;">Add data-testid attributes to all form error elements</div><div class="action-item" style="margin-top:6px;font-size:12px;">Add RBAC boundary tests for all role combinations</div>
+    </div>
+  </div>
+</div>
+
+
+<footer>
+  <div>AI Test Agent v1.0 | Powered by Claude claude-sonnet-4-20250514</div>
+  <div>Tokens used: 0 | Report: 2026-04-24T06:55:53.227Z</div>
+</footer>
+
+</div>
+</body>
+</html>

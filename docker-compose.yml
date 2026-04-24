@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  ai-test-agent:
+    build: .
+    container_name: ai-test-agent
+    environment:
+      - TARGET_URL=${TARGET_URL:-http://host.docker.internal:3000}
+      - TARGET_USERNAME=${TARGET_USERNAME:-admin}
+      - TARGET_PASSWORD=${TARGET_PASSWORD:-password}
+      - TARGET_API_BASE_URL=${TARGET_API_BASE_URL:-http://host.docker.internal:3000/api}
+      - ANTHROPIC_MODEL=${ANTHROPIC_MODEL:-claude-sonnet-4-20250514}
+      - MAX_TEST_CASES_PER_RUN=${MAX_TEST_CASES_PER_RUN:-30}
+      - PARALLEL_WORKERS=${PARALLEL_WORKERS:-2}
+      - DASHBOARD_PORT=3399
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+    volumes:
+      - ./specs:/app/specs
+      - ./reports:/app/reports
+      - ./data:/app/data
+      - ./logs:/app/logs
+    ports:
+      - "3399:3399"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    command: node src/agent/orchestrator.js
+
+  dashboard:
+    build: .
+    container_name: ai-test-dashboard
+    environment:
+      - DASHBOARD_PORT=3399
+    volumes:
+      - ./reports:/app/reports
+      - ./data:/app/data
+      - ./logs:/app/logs
+    ports:
+      - "3399:3399"
+    command: node src/reporter/dashboard-server.js
+    profiles:
+      - dashboard

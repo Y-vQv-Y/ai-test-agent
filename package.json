@@ -1,0 +1,36 @@
+{
+  "name": "ai-test-agent",
+  "version": "1.0.0",
+  "description": "Autonomous AI Testing Agent - Full lifecycle test automation with Claude AI",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "agent": "node src/agent/orchestrator.js",
+    "test:run": "node src/executor/runner.js",
+    "report": "node src/reporter/generator.js",
+    "analyze": "node src/analyzer/analyzer.js",
+    "ui": "node src/reporter/dashboard-server.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.39.0",
+    "playwright": "^1.52.0",
+    "axios": "^1.9.0",
+    "yaml": "^2.7.1",
+    "ajv": "^8.17.1",
+    "winston": "^3.17.0",
+    "uuid": "^11.1.0",
+    "fs-extra": "^11.3.0",
+    "node-cron": "^3.0.3",
+    "express": "^5.1.0",
+    "openapi-types": "^12.1.3",
+    "js-yaml": "^4.1.0",
+    "dotenv": "^16.5.0",
+    "chalk": "^5.4.1",
+    "ora": "^8.2.0",
+    "table": "^6.9.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0"
+  }
+}

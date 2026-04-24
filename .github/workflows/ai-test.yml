@@ -1,0 +1,103 @@
+name: AI Test Agent
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+  schedule:
+    # Run daily at 2am UTC
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+    inputs:
+      target_url:
+        description: 'Target URL to test'
+        required: false
+      requirement_file:
+        description: 'Requirement file path in repo'
+        required: false
+        default: 'specs/example-prd.md'
+
+jobs:
+  ai-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright
+        run: npx playwright install chromium --with-deps
+
+      - name: Create directories
+        run: mkdir -p reports data/history data/snapshots logs
+
+      - name: Run AI Test Agent
+        env:
+          TARGET_URL: ${{ secrets.TARGET_URL || inputs.target_url || 'http://localhost:3000' }}
+          TARGET_USERNAME: ${{ secrets.TARGET_USERNAME }}
+          TARGET_PASSWORD: ${{ secrets.TARGET_PASSWORD }}
+          TARGET_API_BASE_URL: ${{ secrets.TARGET_API_BASE_URL }}
+          ANTHROPIC_MODEL: claude-sonnet-4-20250514
+          MAX_TEST_CASES_PER_RUN: 30
+          PARALLEL_WORKERS: 2
+          COVERAGE_TARGET: 75
+        run: |
+          node src/index.js --req ${{ inputs.requirement_file || 'specs/example-prd.md' }}
+        continue-on-error: true
+
+      - name: Upload Reports
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-reports-${{ github.run_id }}
+          path: |
+            reports/
+            logs/
+          retention-days: 30
+
+      - name: Upload Test Cases
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-cases-${{ github.run_id }}
+          path: reports/test-cases-*.json
+          retention-days: 30
+
+      - name: Comment PR with Results
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const reports = fs.readdirSync('reports').filter(f => f.startsWith('report-') && f.endsWith('.md'));
+            if (reports.length > 0) {
+              const content = fs.readFileSync(`reports/${reports[reports.length-1]}`, 'utf8').slice(0, 3000);
+              github.rest.issues.createComment({
+                issue_number: context.issue.number,
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                body: `## 🤖 AI Test Agent Results\n\n${content}\n\n_[Full report in Actions artifacts]_`
+              });
+            }
+
+      - name: Check Coverage Gate
+        run: |
+          REPORT=$(ls reports/full-report-*.json 2>/dev/null | tail -1)
+          if [ -n "$REPORT" ]; then
+            COVERAGE=$(node -e "const r=require('$REPORT'); console.log(r.kpis?.testCoverage||0)")
+            echo "Coverage: ${COVERAGE}%"
+            if [ "$COVERAGE" -lt "75" ]; then
+              echo "::warning::Coverage ${COVERAGE}% is below 75% target"
+            fi
+          fi

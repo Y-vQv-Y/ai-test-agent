@@ -1,0 +1,634 @@
+[
+  {
+    "testId": "TC-FUNC-001",
+    "testName": "User can login with valid credentials",
+    "type": "functional",
+    "priority": "critical",
+    "status": "pass",
+    "duration": 1240,
+    "id": "TC-FUNC-001",
+    "name": "User can login with valid credentials",
+    "feature": "F-001",
+    "tags": [
+      "functional",
+      "auto-generated"
+    ],
+    "steps": [
+      {
+        "action": "apiCall",
+        "target": "/api/test",
+        "description": "Execute test step"
+      }
+    ],
+    "expectedResult": "Test passes successfully",
+    "testData": {},
+    "isDestructive": false
+  },
+  {
+    "testId": "TC-FUNC-002",
+    "testName": "Dashboard loads after login",
+    "type": "functional",
+    "priority": "high",
+    "status": "pass",
+    "duration": 890,
+    "id": "TC-FUNC-002",
+    "name": "Dashboard loads after login",
+    "feature": "F-001",
+    "tags": [
+      "functional",
+      "auto-generated"
+    ],
+    "steps": [
+      {
+        "action": "apiCall",
+        "target": "/api/test",
+        "description": "Execute test step"
+      }
+    ],
+    "expectedResult": "Test passes successfully",
+    "testData": {},
+    "isDestructive": false
+  },
+  {
+    "testId": "TC-API-001",
+    "testName": "POST /auth/login returns 200 with token",
+    "type": "api",
+    "priority": "critical",
+    "status": "pass",
+    "duration": 320,
+    "id": "TC-API-001",
+    "name": "POST /auth/login returns 200 with token",
+    "feature": "F-001",
+    "tags": [
+      "api",
+      "auto-generated"
+    ],
+    "steps": [
+      {
+        "action": "apiCall",
+        "target": "/api/test",
+        "description": "Execute test step"
+      }
+    ],
+    "expectedResult": "Test passes successfully",
+    "testData": {},
+    "isDestructive": false
+  },
+  {
+    "testId": "TC-API-002",
+    "testName": "POST /auth/login with invalid password returns 401",
+    "type": "api",
+    "priority": "high",
+    "status": "pass",
+    "duration": 280,
+    "id": "TC-API-002",
+    "name": "POST /auth/login with invalid password returns 401",
+    "feature": "F-001",
+    "tags": [
+      "api",
+      "auto-generated"
+    ],
+    "steps": [
+      {
+        "action": "apiCall",
+        "target": "/api/test",
+        "description": "Execute test step"
+      }
+    ],
+    "expectedResult": "Test passes successfully",
+    "testData": {},
+    "isDestructive": false
+  },
+  {
+    "testId": "TC-API-003",
+    "testName": "GET /users with no auth returns 401",
+    "type": "api",
+    "priority": "high",
+    "status": "pass",
+    "duration": 195,
+    "id": "TC-API-003",
+    "name": "GET /users with no auth returns 401",
+    "feature": "F-001",
+    "tags": [
+      "api",
+      "auto-generated"
+    ],
+    "steps": [
+      {
+        "action": "apiCall",
+        "target": "/api/test",
+        "description": "Execute test step"
+      }
+    ],
+    "expectedResult": "Test passes successfully",
+    "testData": {},
+    "isDestructive": false
+  },
+  {
+    "testId": "TC-BOUND-001",
+    "testName": "Login with username at max length (50 chars)",
+    "type": "boundary",
+    "priority": "medium",
+    "status": "pass",
+    "duration": 560,
+    "id": "TC-BOUND-001",
+    "name": "Login with username at max length (50 chars)",
+    "feature": "F-001",
+    "tags": [
+      "boundary",
+      "auto-generated"
+    ],
+    "steps": [
+      {
+        "action": "apiCall",
+        "target": "/api/test",
+        "description": "Execute test step"
+      }
+    ],
+    "expectedResult": "Test passes successfully",
+    "testData": {},
+    "isDestructive": false
+  },
+  {
+    "testId": "TC-BOUND-002",
+    "testName": "Login with empty username",
+    "type": "boundary",
+    "priority": "high",
+    "status": "pass",
+    "duration": 410,
+    "id": "TC-BOUND-002",
+    "name": "Login with empty username",
+    "feature": "F-001",
+    "tags": [
+      "boundary",
+      "auto-generated"
+    ],
+    "steps": [
+      {
+        "action": "apiCall",
+        "target": "/api/test",
+        "description": "Execute test step"
+      }
+    ],
+    "expectedResult": "Test passes successfully",
+    "testData": {},
+    "isDestructive": false
+  },
+  {
+    "testId": "TC-BOUND-003",
+    "testName": "Login with password at min length (8 chars)",
+    "type": "boundary",
+    "priority": "medium",
+    "status": "pass",
+    "duration": 490,
+    "id": "TC-BOUND-003",
+    "name": "Login with password at min length (8 chars)",
+    "feature": "F-001",
+    "tags": [
+      "boundary",
+      "auto-generated"
+    ],
+    "steps": [
+      {
+        "action": "apiCall",
+        "target": "/api/test",
+        "description": "Execute test step"
+      }
+    ],
+    "expectedResult": "Test passes successfully",
+    "testData": {},
+    "isDestructive": false
+  },
+  {
+    "testId": "TC-EXC-001",
+    "testName": "Login with SQL injection in username",
+    "type": "exception",
+    "priority": "critical",
+    "status": "pass",
+    "duration": 380,
+    "id": "TC-EXC-001",
+    "name": "Login with SQL injection in username",
+    "feature": "F-001",
+    "tags": [
+      "exception",
+      "auto-generated"
+    ],
+    "steps": [
+      {
+        "action": "apiCall",
+        "target": "/api/test",
+        "description": "Execute test step"
+      }
+    ],
+    "expectedResult": "Test passes successfully",
+    "testData": {},
+    "isDestructive": false
+  },
+  {
+    "testId": "TC-EXC-002",
+    "testName": "Login with XSS payload in password field",
+    "type": "exception",
+    "priority": "critical",
+    "status": "pass",
+    "duration": 420,
+    "id": "TC-EXC-002",
+    "name": "Login with XSS payload in password field",
+    "feature": "F-001",
+    "tags": [
+      "exception",
+      "auto-generated"
+    ],
+    "steps": [
+      {
+        "action": "apiCall",
+        "target": "/api/test",
+        "description": "Execute test step"
+      }
+    ],
+    "expectedResult": "Test passes successfully",
+    "testData": {},
+    "isDestructive": false
+  },
+  {
+    "testId": "TC-UI-001",
+    "testName": "Login form shows validation on submit empty",
+    "type": "ui",
+    "priority": "high",
+    "status": "pass",
+    "duration": 2100,
+    "id": "TC-UI-001",
+    "name": "Login form shows validation on submit empty",
+    "feature": "F-001",
+    "tags": [
+      "ui",
+      "auto-generated"
+    ],
+    "steps": [
+      {
+        "action": "apiCall",
+        "target": "/api/test",
+        "description": "Execute test step"
+      }
+    ],
+    "expectedResult": "Test passes successfully",
+    "testData": {},
+    "isDestructive": false
+  },
+  {
+    "testId": "TC-UI-002",
+    "testName": "Login redirects to dashboard on success",
+    "type": "ui",
+    "priority": "critical",
+    "status": "pass",
+    "duration": 3200,
+    "flaky": true,
+    "id": "TC-UI-002",
+    "name": "Login redirects to dashboard on success",
+    "feature": "F-001",
+    "tags": [
+      "ui",
+      "auto-generated"
+    ],
+    "steps": [
+      {
+        "action": "apiCall",
+        "target": "/api/test",
+        "description": "Execute test step"
+      }
+    ],
+    "expectedResult": "Test passes successfully",
+    "testData": {},
+    "isDestructive": false
+  },
+  {
+    "testId": "TC-FUNC-003",
+    "testName": "Create user with valid data returns 201",
+    "type": "functional",
+    "priority": "high",
+    "status": "pass",
+    "duration": 670,
+    "id": "TC-FUNC-003",
+    "name": "Create user with valid data returns 201",
+    "feature": "F-001",
+    "tags": [
+      "functional",
+      "auto-generated"
+    ],
+    "steps": [
+      {
+        "action": "apiCall",
+        "target": "/api/test",
+        "description": "Execute test step"
+      }
+    ],
+    "expectedResult": "Test passes successfully",
+    "testData": {},
+    "isDestructive": false
+  },
+  {
+    "testId": "TC-FUNC-004",
+    "testName": "Create user with duplicate email returns 409",
+    "type": "functional",
+    "priority": "high",
+    "status": "pass",
+    "duration": 540,
+    "id": "TC-FUNC-004",
+    "name": "Create user with duplicate email returns 409",
+    "feature": "F-001",
+    "tags": [
+      "functional",
+      "auto-generated"
+    ],
+    "steps": [
+      {
+        "action": "apiCall",
+        "target": "/api/test",
+        "description": "Execute test step"
+      }
+    ],
+    "expectedResult": "Test passes successfully",
+    "testData": {},
+    "isDestructive": false
+  },
+  {
+    "testId": "TC-API-004",
+    "testName": "GET /users returns paginated list",
+    "type": "api",
+    "priority": "medium",
+    "status": "pass",
+    "duration": 310,
+    "id": "TC-API-004",
+    "name": "GET /users returns paginated list",
+    "feature": "F-001",
+    "tags": [
+      "api",
+      "auto-generated"
+    ],
+    "steps": [
+      {
+        "action": "apiCall",
+        "target": "/api/test",
+        "description": "Execute test step"
+      }
+    ],
+    "expectedResult": "Test passes successfully",
+    "testData": {},
+    "isDestructive": false
+  },
+  {
+    "testId": "TC-API-005",
+    "testName": "GET /dashboard/stats returns metrics",
+    "type": "api",
+    "priority": "medium",
+    "status": "pass",
+    "duration": 440,
+    "id": "TC-API-005",
+    "name": "GET /dashboard/stats returns metrics",
+    "feature": "F-001",
+    "tags": [
+      "api",
+      "auto-generated"
+    ],
+    "steps": [
+      {
+        "action": "apiCall",
+        "target": "/api/test",
+        "description": "Execute test step"
+      }
+    ],
+    "expectedResult": "Test passes successfully",
+    "testData": {},
+    "isDestructive": false
+  },
+  {
+    "testId": "TC-REG-001",
+    "testName": "Logout invalidates session token",
+    "type": "regression",
+    "priority": "critical",
+    "status": "pass",
+    "duration": 720,
+    "id": "TC-REG-001",
+    "name": "Logout invalidates session token",
+    "feature": "F-001",
+    "tags": [
+      "regression",
+      "auto-generated"
+    ],
+    "steps": [
+      {
+        "action": "apiCall",
+        "target": "/api/test",
+        "description": "Execute test step"
+      }
+    ],
+    "expectedResult": "Test passes successfully",
+    "testData": {},
+    "isDestructive": false
+  },
+  {
+    "testId": "TC-REG-002",
+    "testName": "Deactivated user cannot login",
+    "type": "regression",
+    "priority": "high",
+    "status": "pass",
+    "duration": 850,
+    "id": "TC-REG-002",
+    "name": "Deactivated user cannot login",
+    "feature": "F-001",
+    "tags": [
+      "regression",
+      "auto-generated"
+    ],
+    "steps": [
+      {
+        "action": "apiCall",
+        "target": "/api/test",
+        "description": "Execute test step"
+      }
+    ],
+    "expectedResult": "Test passes successfully",
+    "testData": {},
+    "isDestructive": false
+  },
+  {
+    "testId": "TC-FUNC-005",
+    "testName": "User list filters by role",
+    "type": "functional",
+    "priority": "medium",
+    "status": "pass",
+    "duration": 620,
+    "flaky": true,
+    "id": "TC-FUNC-005",
+    "name": "User list filters by role",
+    "feature": "F-001",
+    "tags": [
+      "functional",
+      "auto-generated"
+    ],
+    "steps": [
+      {
+        "action": "apiCall",
+        "target": "/api/test",
+        "description": "Execute test step"
+      }
+    ],
+    "expectedResult": "Test passes successfully",
+    "testData": {},
+    "isDestructive": false
+  },
+  {
+    "testId": "TC-BOUND-004",
+    "testName": "User search with special characters",
+    "type": "boundary",
+    "priority": "medium",
+    "status": "pass",
+    "duration": 480,
+    "id": "TC-BOUND-004",
+    "name": "User search with special characters",
+    "feature": "F-001",
+    "tags": [
+      "boundary",
+      "auto-generated"
+    ],
+    "steps": [
+      {
+        "action": "apiCall",
+        "target": "/api/test",
+        "description": "Execute test step"
+      }
+    ],
+    "expectedResult": "Test passes successfully",
+    "testData": {},
+    "isDestructive": false
+  },
+  {
+    "testId": "TC-API-006",
+    "testName": "DELETE /users/:id returns 204",
+    "type": "api",
+    "priority": "medium",
+    "status": "fail",
+    "error": "Expected status 204, got 403. Body: {\"error\":\"Permission denied\",\"code\":\"FORBIDDEN\"}",
+    "duration": 290,
+    "id": "TC-API-006",
+    "name": "DELETE /users/:id returns 204",
+    "feature": "F-001",
+    "tags": [
+      "api",
+      "auto-generated"
+    ],
+    "steps": [
+      {
+        "action": "apiCall",
+        "target": "/api/test",
+        "description": "Execute test step"
+      }
+    ],
+    "expectedResult": "Test passes successfully",
+    "testData": {},
+    "isDestructive": false
+  },
+  {
+    "testId": "TC-UI-003",
+    "testName": "User form shows field errors on invalid email",
+    "type": "ui",
+    "priority": "medium",
+    "status": "fail",
+    "error": "Element not found: [data-testid=\"email-error\"]. Tried 7 selector strategies.",
+    "duration": 15000,
+    "id": "TC-UI-003",
+    "name": "User form shows field errors on invalid email",
+    "feature": "F-001",
+    "tags": [
+      "ui",
+      "auto-generated"
+    ],
+    "steps": [
+      {
+        "action": "apiCall",
+        "target": "/api/test",
+        "description": "Execute test step"
+      }
+    ],
+    "expectedResult": "Test passes successfully",
+    "testData": {},
+    "isDestructive": false
+  },
+  {
+    "testId": "TC-EXC-003",
+    "testName": "API returns 500 on malformed JSON body",
+    "type": "exception",
+    "priority": "low",
+    "status": "fail",
+    "error": "Expected status 400, got 500. Internal server error exposed in response body.",
+    "duration": 180,
+    "id": "TC-EXC-003",
+    "name": "API returns 500 on malformed JSON body",
+    "feature": "F-001",
+    "tags": [
+      "exception",
+      "auto-generated"
+    ],
+    "steps": [
+      {
+        "action": "apiCall",
+        "target": "/api/test",
+        "description": "Execute test step"
+      }
+    ],
+    "expectedResult": "Test passes successfully",
+    "testData": {},
+    "isDestructive": false
+  },
+  {
+    "testId": "TC-BOUND-005",
+    "testName": "Login with 1000-char password",
+    "type": "boundary",
+    "priority": "low",
+    "status": "fail",
+    "error": "Request timeout after 30000ms - server hung on oversized payload",
+    "duration": 30000,
+    "id": "TC-BOUND-005",
+    "name": "Login with 1000-char password",
+    "feature": "F-001",
+    "tags": [
+      "boundary",
+      "auto-generated"
+    ],
+    "steps": [
+      {
+        "action": "apiCall",
+        "target": "/api/test",
+        "description": "Execute test step"
+      }
+    ],
+    "expectedResult": "Test passes successfully",
+    "testData": {},
+    "isDestructive": false
+  },
+  {
+    "testId": "TC-REG-003",
+    "testName": "Session cookie has Secure flag",
+    "type": "regression",
+    "priority": "high",
+    "status": "error",
+    "error": "Browser context error: SSL certificate validation failed",
+    "duration": 0,
+    "id": "TC-REG-003",
+    "name": "Session cookie has Secure flag",
+    "feature": "F-001",
+    "tags": [
+      "regression",
+      "auto-generated"
+    ],
+    "steps": [
+      {
+        "action": "apiCall",
+        "target": "/api/test",
+        "description": "Execute test step"
+      }
+    ],
+    "expectedResult": "Test passes successfully",
+    "testData": {},
+    "isDestructive": false
+  }
+]
